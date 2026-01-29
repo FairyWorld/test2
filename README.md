@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 富文本编辑器
 
-## Getting Started
+一个基于 Next.js 的富文本编辑器，支持实时预览和本地存储。
 
-First, run the development server:
+## 功能特性
+
+- **富文本编辑**：支持加粗、斜体、下划线、删除线、高亮等文本样式
+- **标题层级**：支持 H1、H2、H3 三级标题
+- **列表**：支持有序列表和无序列表
+- **引用和代码**：支持引用块和代码块
+- **对齐方式**：支持左对齐、居中、右对齐
+- **媒体插入**：支持插入链接和图片
+- **实时预览**：左侧编辑，右侧实时预览
+- **可调节布局**：拖动中间分割线调整左右两边宽度
+- **本地存储**：内容自动保存到 localStorage，刷新不丢失
+- **深色主题**：采用深色主题设计，护眼舒适
+- **响应式**：移动端自动切换为上下布局
+
+## 技术栈
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- Tiptap (富文本编辑器)
+
+## 快速开始
+
+### 前提条件
+
+- Node.js 20+
+- Docker（如使用 Dev Container）
+
+### 本地开发
 
 ```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 使用 Dev Container
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 安装 [Docker Desktop](https://www.docker.com/products/docker-desktop)
+2. 在 VS Code 或 Cursor 中打开项目
+3. 按 `F1`，选择 "Dev Containers: Reopen in Container"
+4. 等待容器构建完成后，运行 `npm run dev`
 
-## Learn More
+## 项目结构
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── .devcontainer/       # Dev Container 配置
+├── .claude/             # Claude MCP 配置
+├── .cursor/             # Cursor MCP 配置
+├── .vscode/             # VS Code MCP 配置
+├── app/
+│   ├── globals.css      # 全局样式
+│   ├── layout.tsx       # 根布局
+│   └── page.tsx         # 首页（编辑器）
+├── components/
+│   ├── RichTextEditor.tsx    # 富文本编辑器组件
+│   ├── Preview.tsx           # 预览组件
+│   ├── ResizableSplitPane.tsx # 可调节分割面板
+│   └── Toolbar.tsx           # 工具栏组件
+└── public/              # 静态资源
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 可用命令
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| 命令 | 说明 |
+|------|------|
+| `npm run dev` | 启动开发服务器 (端口 3000) |
+| `npm run build` | 构建生产版本 |
+| `npm run start` | 启动生产服务器 |
+| `npm run lint` | 运行 ESLint 检查 |
 
-## Deploy on Vercel
+## MCP 配置
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+项目已配置 MCP (Model Context Protocol) 支持：
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `.cursor/mcp.json` - Cursor 编辑器
+- `.vscode/mcp.json` - VS Code
+- `.claude/mcp.json` - Claude
+
+## 部署
+
+可以部署到 Vercel、Docker 或其他支持 Node.js 的平台。
+
+```bash
+# 构建
+npm run build
+
+# 启动
+npm run start
+```
